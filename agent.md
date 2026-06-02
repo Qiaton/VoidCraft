@@ -12,7 +12,7 @@
 
 ## 项目入口
 
-- 工作区：`/Users/a11/Documents/VoidCraft`
+- 工作区：当前仓库
 - 当前主线提交前基线 HEAD：`4a55bbfa7dea91a5054f6dd953e51e455c05fb56`
 - Minecraft / NeoForge：`1.21.11` / `21.11.42`
 - Java：21

@@ -27,7 +27,10 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+    }
 }
 
 base {
@@ -118,7 +121,7 @@ configurations {
 }
 
 dependencies {
-    compileOnly files("libs/jei-1.21.11-neoforge-27.4.0.22.jar")
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -141,6 +144,110 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+}
+
+tasks.register('checkResourceJson') {
+    group = 'verification'
+    description = 'Checks that all JSON resource files can be parsed.'
+
+    def jsonFiles = fileTree('src/main/resources') {
+        include '**/*.json'
+    }
+    inputs.files(jsonFiles)
+
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        jsonFiles.files.sort { it.path }.each { file ->
+            parser.parse(file)
+        }
+    }
+}
+
+tasks.register('checkOpenSourceReady') {
+    group = 'verification'
+    description = 'Checks for local paths and template leftovers that should not be published.'
+
+    def rootDir = projectDir
+    def textFiles = fileTree(projectDir) {
+        include '*.gradle'
+        include 'gradle.properties'
+        include '.editorconfig'
+        include '.gitattributes'
+        include '.gitignore'
+        include '*.md'
+        include '.github/**/*.md'
+        include '.github/**/*.yml'
+        include 'docs/**/*.md'
+        include 'memory/**/*.md'
+        include 'src/main/resources/**/*.json'
+        include 'src/main/resources/**/*.mcmeta'
+        include 'src/main/resources/**/*.toml'
+        include 'src/main/resources/**/*.fsh'
+        exclude '.git/**'
+        exclude '.gradle/**'
+        exclude 'build/**'
+        exclude 'run/**'
+        exclude 'mcmod-bulk/**'
+    }
+    inputs.files(textFiles)
+
+    doLast {
+        def forbiddenText = [
+                'local user path'      : '/' + 'Users/a11',
+                'old license text'     : 'All Rights ' + 'Reserved',
+                'local jar dependency' : 'compileOnly ' + 'files',
+                'template URL'         : 'change' + '.me',
+                'template group id'    : 'com.example.' + 'examplemod',
+                'template description' : 'Example mod ' + 'description'
+        ]
+        def forbiddenPaths = [
+                'libs/jei-1.21.11-neoforge-' + '27.4.0.22.jar'
+        ]
+        def hits = []
+
+        textFiles.files.sort { it.path }.each { file ->
+            def text = file.getText('UTF-8')
+            forbiddenText.each { label, value ->
+                if (text.contains(value)) {
+                    hits.add("${file}: ${label}")
+                }
+            }
+        }
+
+        forbiddenPaths.each { path ->
+            if (new File(rootDir, path).exists()) {
+                hits.add("${path}: third-party jar should come from Maven")
+            }
+        }
+
+        if (!hits.isEmpty()) {
+            throw new GradleException("Open-source readiness check failed:\n" + hits.join('\n'))
+        }
+    }
+}
+
+tasks.register('reportSourceHotspots') {
+    group = 'help'
+    description = 'Prints the largest Java source files to guide future refactors.'
+
+    def sourceFiles = fileTree('src/main/java') {
+        include '**/*.java'
+    }
+    inputs.files(sourceFiles)
+
+    doLast {
+        def limit = (project.findProperty('hotspotLimit') ?: '20') as int
+        def rows = sourceFiles.files.collect { file ->
+            [file: file, lines: file.readLines('UTF-8').size()]
+        }.sort { a, b ->
+            b.lines <=> a.lines
+        }.take(limit)
+
+        println "Largest Java source files:"
+        rows.each { row ->
+            println String.format("%5d  %s", row.lines, projectDir.toPath().relativize(row.file.toPath()))
+        }
+    }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -182,6 +289,11 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+tasks.named('check').configure {
+    dependsOn tasks.named('checkResourceJson')
+    dependsOn tasks.named('checkOpenSourceReady')
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.

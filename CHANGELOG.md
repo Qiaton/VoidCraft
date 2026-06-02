@@ -9,10 +9,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - GitHub-facing project documentation, contribution guidance, security policy, and issue/PR templates.
+- Release, support, maintenance, and third-party notice documents.
+- Repository validation tasks for resource JSON and open-source readiness.
 
 ### Changed
 
 - Project documentation now presents VoidCraft as an MIT-licensed open source project.
+- JEI integration now compiles from a public Maven API artifact instead of a checked-in local jar.
 
 ## [1.0.4] - 2026-06-01
 

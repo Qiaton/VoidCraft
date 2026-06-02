@@ -1,0 +1,25 @@
+name: Maintenance
+description: Track cleanup, documentation, or infrastructure work.
+title: "[Maintenance]: "
+labels:
+  - maintenance
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What maintenance work should be done?
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Boundary
+      description: What should stay out of scope?
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks
+      description: Which validation commands or manual checks should be run?

@@ -15,8 +15,9 @@ Useful commands:
 
 ```bash
 ./gradlew runClient
+./gradlew checkResourceJson
+./gradlew checkOpenSourceReady
 ./gradlew build
-find src/main/resources -name '*.json' -print0 | xargs -0 jq empty
 git diff --check
 ```
 
@@ -46,3 +47,5 @@ Before opening a pull request:
 ## Issue Reports
 
 Please use the bug report or feature request template. For crashes, include the full crash report or latest log, the Minecraft version, the NeoForge version, the VoidCraft version, and the list of other installed mods.
+
+For a map of common source areas, read [docs/development.md](docs/development.md).

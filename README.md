@@ -77,9 +77,14 @@ If dependency caches are stale, refresh them explicitly:
 ## Documentation
 
 - Chinese player guide: [docs/zh_cn.md](docs/zh_cn.md)
+- Development map: [docs/development.md](docs/development.md)
+- Release checklist: [docs/release.md](docs/release.md)
+- Maintenance roadmap: [docs/maintenance-roadmap.md](docs/maintenance-roadmap.md)
 - Contributing guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Support guide: [SUPPORT.md](SUPPORT.md)
 - Security policy: [SECURITY.md](SECURITY.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## Contributing
 
@@ -87,9 +92,11 @@ Issues and pull requests are welcome. Please use the GitHub issue templates when
 
 When a change touches user-facing text, update both `en_us.json` and `zh_cn.json` where applicable.
 
+This project also uses a short [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
-VoidCraft is licensed under the [MIT License](LICENSE).
+VoidCraft is licensed under the [MIT License](LICENSE). Third-party platform, loader, mapping, and library notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 中文简介
 

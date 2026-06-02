@@ -4,11 +4,11 @@
 
 ## 项目定位
 
-- `/Users/a11/Documents/VoidCraft` 是 VoidCraft 主线原项目。
+- 当前仓库是 VoidCraft 主线原项目。
 - 这是 NeoForge 1.21.11 模组，主包是 `com.example.voidcraft`，mod id 是 `void_craft`。
 - 当前源码扫描：`src/main/java` 约 202 个 Java 文件、34172 行。
 - `gradle.properties`：Minecraft `1.21.11`，NeoForge `21.11.42`，Parchment `2025.12.20`，mod version `1.0.2`。
-- `build.gradle` 使用 ModDevGradle `2.0.141`，Java toolchain 21，JEI 以本地 jar `libs/jei-1.21.11-neoforge-27.4.0.22.jar` 作为 `compileOnly`。
+- `build.gradle` 使用 ModDevGradle `2.0.141`，Java toolchain 21，JEI 以 BlameJared Maven API artifact 作为 `compileOnly`。
 
 ## 入口注册
 

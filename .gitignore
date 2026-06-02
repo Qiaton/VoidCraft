@@ -43,6 +43,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+**/.DS_Store
 
 ### Windows ###
 Thumbs.db
@@ -64,3 +65,4 @@ repo/
 ### Local Export Artifacts ###
 mcmod-bulk/
 voidcraft_mcmod_bulk.zip
+gradle-local.properties
