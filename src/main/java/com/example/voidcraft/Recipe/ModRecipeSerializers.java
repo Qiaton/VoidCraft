@@ -59,10 +59,6 @@ public class ModRecipeSerializers {
             "tear_black_hole_module",
             () -> new CustomRecipe.Serializer<>(category -> new ModuleTurnRecipe(category, ModuleTurnRecipe.Kind.TEAR_BLACK_HOLE))
     );
-    public static final Supplier<RecipeSerializer<ModuleTurnRecipe>> ANNIHILATION_BLACK_HOLE_MODULE = RECIPE_SERIALIZERS.register(
-            "annihilation_black_hole_module",
-            () -> new CustomRecipe.Serializer<>(category -> new ModuleTurnRecipe(category, ModuleTurnRecipe.Kind.ANNIHILATION_BLACK_HOLE))
-    );
 
     public static void register(IEventBus bus) {
         RECIPE_SERIALIZERS.register(bus);

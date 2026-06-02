@@ -154,7 +154,7 @@ public class BlackHoleModule extends ModuleItem {
             return;
         }
 
-        sendArrivalLight(level, center, stats);
+        sendArrivalLight(level, center, moduleStack, stats);
         BlackHoleEventManager.addBurst(
                 player,
                 level,
@@ -162,12 +162,12 @@ public class BlackHoleModule extends ModuleItem {
                 stats.radius(),
                 stats.strength(),
                 stats.durationTicks(),
-                getCoreColor(),
-                getColor(),
-                getCoreDamage(stats),
-                canHurtPlayers(),
-                canPullPlayers(),
-                getCoreDamageType()
+                getCoreColor(moduleStack),
+                getColor(moduleStack),
+                getCoreDamage(moduleStack, stats),
+                canHurtPlayers(moduleStack),
+                canPullPlayers(moduleStack),
+                getCoreDamageType(moduleStack)
         );
 
         ModuleSkillClock.startRunCooldown(player, slot, stats.durationTicks(), stats.burstCooldownTicks());
@@ -181,9 +181,9 @@ public class BlackHoleModule extends ModuleItem {
         return player.getEyePosition().distanceTo(target) <= stats.maxDistance() + 3.5D;
     }
 
-    private void sendArrivalLight(ServerLevel level, Vec3 center, Stats stats) {
+    private void sendArrivalLight(ServerLevel level, Vec3 center, ItemStack moduleStack, Stats stats) {
         Vec3 lightCenter = center.add(0.0D, BLACK_HOLE_CENTER_Y_OFFSET, 0.0D);
-        ModNetworking.sendPhaseTearAt(level, lightCenter, getArrivalLightScale(stats), getArrivalLight());
+        ModNetworking.sendPhaseTearAt(level, lightCenter, getArrivalLightScale(stats), getArrivalLight(moduleStack));
     }
 
     private static float getArrivalLightScale(Stats stats) {
@@ -199,32 +199,64 @@ public class BlackHoleModule extends ModuleItem {
         return PREVIEW_BLACK_HOLE;
     }
 
+    public VoidBlackHoleInstance.Config getPreviewBlackHole(ItemStack moduleStack) {
+        return getPreviewBlackHole();
+    }
+
     protected VoidRingInstance.Preset getArrivalLight() {
         return ARRIVAL_LIGHT;
+    }
+
+    protected VoidRingInstance.Preset getArrivalLight(ItemStack moduleStack) {
+        return getArrivalLight();
     }
 
     protected int getCoreColor() {
         return CORE_COLOR;
     }
 
+    protected int getCoreColor(ItemStack moduleStack) {
+        return getCoreColor();
+    }
+
     protected int getColor() {
         return COLOR;
+    }
+
+    protected int getColor(ItemStack moduleStack) {
+        return getColor();
     }
 
     protected float getCoreDamage(Stats stats) {
         return 0.0F;
     }
 
+    protected float getCoreDamage(ItemStack moduleStack, Stats stats) {
+        return getCoreDamage(stats);
+    }
+
     protected boolean canHurtPlayers() {
         return false;
+    }
+
+    protected boolean canHurtPlayers(ItemStack moduleStack) {
+        return canHurtPlayers();
     }
 
     protected boolean canPullPlayers() {
         return false;
     }
 
+    protected boolean canPullPlayers(ItemStack moduleStack) {
+        return canPullPlayers();
+    }
+
     protected ResourceKey<DamageType> getCoreDamageType() {
         return ModDamageTypes.RIFT_TEAR;
+    }
+
+    protected ResourceKey<DamageType> getCoreDamageType(ItemStack moduleStack) {
+        return getCoreDamageType();
     }
 
     public static Stats getStats(ItemStack moduleStack) {

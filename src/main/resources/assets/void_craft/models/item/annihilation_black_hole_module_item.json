@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "void_craft:item/black_hole_module_item"
-  }
-}

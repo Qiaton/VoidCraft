@@ -42,7 +42,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
             case WORLD -> matchWorld(input);
             case BLACK_HOLE -> matchBlackHole(input);
             case TEAR_BLACK_HOLE -> matchTearBlackHole(input);
-            case ANNIHILATION_BLACK_HOLE -> matchAnnihilationBlackHole(input);
         };
     }
 
@@ -60,7 +59,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
             case WORLD -> makeOutput(get(input, 1, 1), ModItem.WORLD_MODULE.get());
             case BLACK_HOLE -> makeOutput(get(input, 1, 1), ModItem.BLACK_HOLE_MODULE.get());
             case TEAR_BLACK_HOLE -> makeTearBlackHoleOutput(get(input, 1, 1));
-            case ANNIHILATION_BLACK_HOLE -> makeOutput(get(input, 1, 1), ModItem.ANNIHILATION_BLACK_HOLE_MODULE.get());
         };
     }
 
@@ -78,7 +76,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
             case WORLD -> ModRecipeSerializers.WORLD_MODULE.get();
             case BLACK_HOLE -> ModRecipeSerializers.BLACK_HOLE_MODULE.get();
             case TEAR_BLACK_HOLE -> ModRecipeSerializers.TEAR_BLACK_HOLE_MODULE.get();
-            case ANNIHILATION_BLACK_HOLE -> ModRecipeSerializers.ANNIHILATION_BLACK_HOLE_MODULE.get();
         };
     }
 
@@ -264,21 +261,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
                 && is(get(input, 2, 2), side);
     }
 
-    private boolean matchAnnihilationBlackHole(CraftingInput input) {
-        return input.width() == 3
-                && input.height() == 3
-                && input.ingredientCount() == 9
-                && is(get(input, 0, 0), ModItem.CHAOS_ENERGY.get())
-                && is(get(input, 1, 0), ModItem.VOID_ENERGY.get())
-                && is(get(input, 2, 0), ModItem.CHAOS_ENERGY.get())
-                && is(get(input, 0, 1), ModItem.CHAOS_ENERGY.get())
-                && is(get(input, 1, 1), ModItem.TEAR_BLACK_HOLE_MODULE.get())
-                && is(get(input, 2, 1), ModItem.CHAOS_ENERGY.get())
-                && is(get(input, 0, 2), ModItem.CHAOS_ENERGY.get())
-                && is(get(input, 1, 2), ModItem.VOID_ENERGY.get())
-                && is(get(input, 2, 2), ModItem.CHAOS_ENERGY.get());
-    }
-
     private ItemStack makeAssistOutput(ItemStack stack) {
         if (is(stack, ModItem.PHASE_TURRET_MODULE.get())) {
             return makeOutput(stack, ModItem.ASSIST_PHASE_TURRET_MODULE.get());
@@ -392,11 +374,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
                     item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.BLACK_HOLE_MODULE.get(), ModItem.TEAR_BLACK_HOLE_MODULE.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()),
                     item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get())
             );
-            case ANNIHILATION_BLACK_HOLE -> List.of(
-                    item(ModItem.CHAOS_ENERGY.get()), item(ModItem.VOID_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get()),
-                    item(ModItem.CHAOS_ENERGY.get()), item(ModItem.TEAR_BLACK_HOLE_MODULE.get()), item(ModItem.CHAOS_ENERGY.get()),
-                    item(ModItem.CHAOS_ENERGY.get()), item(ModItem.VOID_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get())
-            );
         };
     }
 
@@ -424,7 +401,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
             case WORLD -> ModItem.WORLD_MODULE.get();
             case BLACK_HOLE -> ModItem.BLACK_HOLE_MODULE.get();
             case TEAR_BLACK_HOLE -> ModItem.TEAR_BLACK_HOLE_MODULE.get();
-            case ANNIHILATION_BLACK_HOLE -> ModItem.ANNIHILATION_BLACK_HOLE_MODULE.get();
         };
     }
 
@@ -478,7 +454,6 @@ public class ModuleTurnRecipe extends CustomRecipe {
         TELEPORT,
         WORLD,
         BLACK_HOLE,
-        TEAR_BLACK_HOLE,
-        ANNIHILATION_BLACK_HOLE
+        TEAR_BLACK_HOLE
     }
 }

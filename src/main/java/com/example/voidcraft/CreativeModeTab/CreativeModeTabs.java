@@ -83,7 +83,6 @@ public class CreativeModeTabs {
                         addModuleItems(output, ModItem.HEALTH_ASSIST_PHASE_TURRET_MODULE.get());
                         addModuleItems(output, ModItem.BLACK_HOLE_MODULE.get());
                         addModuleItems(output, ModItem.TEAR_BLACK_HOLE_MODULE.get());
-                        addModuleItems(output, ModItem.ANNIHILATION_BLACK_HOLE_MODULE.get());
                         addModuleItems(output, ModItem.WORLD_MODULE.get());
                     }))
                     .build()
@@ -132,9 +131,6 @@ public class CreativeModeTabs {
     }
     public static ItemStack getTearBlackHoleModuleItem(){
         return getModuleItem(ModItem.TEAR_BLACK_HOLE_MODULE.get(), ModuleMode.BURST);
-    }
-    public static ItemStack getAnnihilationBlackHoleModuleItem(){
-        return getModuleItem(ModItem.ANNIHILATION_BLACK_HOLE_MODULE.get(), ModuleMode.BURST);
     }
     public static ItemStack getWorldModuleItem(){
         return getModuleItem(ModItem.WORLD_MODULE.get(), ModuleMode.BURST);

@@ -85,11 +85,7 @@ public class VoidCraftJeiPlugin implements IModPlugin {
                 recipe("tear_black_hole_module_item", ModItem.TEAR_BLACK_HOLE_MODULE.get(), 3, 3,
                         item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()),
                         item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.BLACK_HOLE_MODULE.get(), ModItem.TEAR_BLACK_HOLE_MODULE.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()),
-                        item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get())),
-                recipe("annihilation_black_hole_module_item", ModItem.ANNIHILATION_BLACK_HOLE_MODULE.get(), 3, 3,
-                        item(ModItem.CHAOS_ENERGY.get()), item(ModItem.VOID_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get()),
-                        item(ModItem.CHAOS_ENERGY.get()), item(ModItem.TEAR_BLACK_HOLE_MODULE.get()), item(ModItem.CHAOS_ENERGY.get()),
-                        item(ModItem.CHAOS_ENERGY.get()), item(ModItem.VOID_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get()))
+                        item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()), item(ModItem.CHAOS_ENERGY.get(), ModItem.PURE_ENERGY.get()))
         ));
 
         registration.addRecipes(MODULE_BOOST, boostRecipes());

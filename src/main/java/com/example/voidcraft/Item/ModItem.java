@@ -9,7 +9,6 @@ import com.example.voidcraft.Item.custom.TieredPhaseWatch;
 import com.example.voidcraft.Item.custom.VoidCrystalItem;
 import com.example.voidcraft.Item.custom.ModuleItem.ModuleModifierItem;
 import com.example.voidcraft.Item.custom.ModuleItem.ModuleType.AssistPhaseTurretModule;
-import com.example.voidcraft.Item.custom.ModuleItem.ModuleType.AnnihilationBlackHoleModule;
 import com.example.voidcraft.Item.custom.ModuleItem.ModuleType.BlackHoleModule;
 import com.example.voidcraft.Item.custom.ModuleItem.ModuleType.BlinkVoidModule;
 import com.example.voidcraft.Item.custom.ModuleItem.ModuleType.DashVoidModule;
@@ -247,12 +246,6 @@ public class ModItem {
     public static final DeferredItem<Item> TEAR_BLACK_HOLE_MODULE = ITEMS.registerItem(
             "tear_black_hole_module_item",
             TearBlackHoleModule::new,
-            props-> props
-
-    );
-    public static final DeferredItem<Item> ANNIHILATION_BLACK_HOLE_MODULE = ITEMS.registerItem(
-            "annihilation_black_hole_module_item",
-            AnnihilationBlackHoleModule::new,
             props-> props
 
     );

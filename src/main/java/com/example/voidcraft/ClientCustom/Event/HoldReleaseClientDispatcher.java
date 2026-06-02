@@ -69,7 +69,7 @@ public final class HoldReleaseClientDispatcher {
         for (int slot = 0; slot < 2; slot++) {
             ItemStack moduleStack = ModuleSlotHelper.getModuleStackFromSlot(mc, slot);
             if (moduleStack.getItem() instanceof BlackHoleModule blackHoleModule && BlackHoleAimClientController.isActive(slot)) {
-                return BlackHoleAimClientController.onScroll(mc, slot, HoldReleaseInputState.getChargeTicks(slot), scrollY, blackHoleModule.getBlackHoleStats(moduleStack), blackHoleModule.getPreviewBlackHole());
+                return BlackHoleAimClientController.onScroll(mc, slot, HoldReleaseInputState.getChargeTicks(slot), scrollY, blackHoleModule.getBlackHoleStats(moduleStack), blackHoleModule.getPreviewBlackHole(moduleStack));
             }
             if (moduleStack.getItem() instanceof SafeBlinkVoidModule && BlinkAimClientController.isActive(slot)) {
                 return BlinkAimClientController.onScrollSafe(mc, slot, HoldReleaseInputState.getChargeTicks(slot), scrollY, SafeBlinkVoidModule.getSafeStats(moduleStack));
@@ -91,8 +91,8 @@ public final class HoldReleaseClientDispatcher {
         ItemStack moduleStack = ModuleSlotHelper.getModuleStackFromSlot(mc, slot);
         BlackHoleModule.Stats stats = blackHoleModule.getBlackHoleStats(moduleStack);
         switch (phase) {
-            case PRESS -> BlackHoleAimClientController.onPress(mc, slot, stats, blackHoleModule.getPreviewBlackHole());
-            case HOLD -> BlackHoleAimClientController.onHold(mc, slot, HoldReleaseInputState.getChargeTicks(slot), stats, blackHoleModule.getPreviewBlackHole());
+            case PRESS -> BlackHoleAimClientController.onPress(mc, slot, stats, blackHoleModule.getPreviewBlackHole(moduleStack));
+            case HOLD -> BlackHoleAimClientController.onHold(mc, slot, HoldReleaseInputState.getChargeTicks(slot), stats, blackHoleModule.getPreviewBlackHole(moduleStack));
             case RELEASE -> BlackHoleAimClientController.onRelease(mc, slot, HoldReleaseInputState.getLastReleasedTicks(slot), stats);
             case NONE -> {
             }
